@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MUHIN HASAN - জ্ঞানভাণ্ডার ও PDF নোটস | ভাঙ্গুড়া, পাবনা</title>
-    <meta name="description" content="Muhin Hasan (ভাঙ্গুড়া থানা, পাবনা জেলা)-এর সারাজীবনের অর্জিত জ্ঞান, বিষয়ভিত্তিক ও অধ্যায়ভিত্তিক PDF নোটস ও বইসমূহ।">
-    <meta name="keywords" content="Muhin Hasan, Muhin Hasan Pabna, Muhin Hasan Bhangura, Muhin Notes, PDF Notes, NCTB Style Notes">
+    <title>MUHIN HASAN - জ্ঞানভাণ্ডার ও PDF নোটস</title>
+    <meta name="description" content="Muhin Hasan - HSC Study Archive & Chapter-wise PDF Notes">
+    <meta name="keywords" content="Muhin Hasan, HSC Notes, Physics, Chemistry, Biology, Bhangura, Pabna">
     <meta name="author" content="Muhin Hasan">
     <style>
         body {
@@ -14,7 +14,37 @@
             margin: 0;
             padding: 0;
             color: #222;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* MUHIN ওয়াটারমার্ক */
+        .watermark-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: center;
+            justify-items: center;
+            opacity: 0.04;
+            transform: rotate(-22deg);
+        }
+
+        .watermark-text {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            color: #006a4e;
+            user-select: none;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
         .header-card {
             background: linear-gradient(135deg, #006a4e, #004d38);
             color: white;
@@ -22,189 +52,330 @@
             text-align: center;
             border-bottom: 5px solid #f42a41;
         }
+
         .profile-pic {
             width: 130px;
             height: 130px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #ffffff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
             margin-bottom: 12px;
             background-color: #ddd;
         }
+
         .header-card h1 {
-            margin: 5px 0;
-            font-size: 26px;
+            margin: 6px 0;
+            font-size: 28px;
             letter-spacing: 1px;
         }
+
         .header-card p {
             margin: 4px 0;
             font-size: 15px;
             opacity: 0.95;
         }
+
         .container {
             max-width: 900px;
             margin: 25px auto;
             padding: 0 15px;
         }
+
         .section-title {
             background-color: #006a4e;
             color: white;
-            padding: 12px 15px;
-            border-radius: 6px 6px 0 0;
-            font-size: 18px;
-            font-weight: bold;
-            margin-top: 25px;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
         }
+
+        .paper-title {
+            color: #004d38;
+            font-size: 17px;
+            margin: 16px 0 8px 4px;
+            border-left: 4px solid #f42a41;
+            padding-left: 10px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 16px;
         }
-        th, td {
-            border: 1px solid #dcdcdc;
-            padding: 12px 10px;
-            text-align: left;
-            font-size: 15px;
-        }
-        th {
-            background-color: #e9f2ef;
+
+        thead {
+            background-color: #e6f2ee;
             color: #004d38;
         }
-        tr:nth-child(even) {
-            background-color: #f9fbfa;
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e9eb;
+            vertical-align: middle;
         }
+
+        th {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
         .btn {
             display: inline-block;
-            padding: 7px 14px;
+            padding: 7px 13px;
+            border-radius: 5px;
             text-decoration: none;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: bold;
-            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 2px 4px 2px 0;
+            color: #ffffff;
         }
-        .btn-view {
-            background-color: #1976d2;
-            color: white;
-            margin-right: 5px;
+
+        .btn-read {
+            background-color: #1d6fd8;
         }
-        .btn-download {
+
+        .btn-dl {
             background-color: #006a4e;
-            color: white;
         }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #f1f3f5;
+            color: #555;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
         footer {
             text-align: center;
-            padding: 20px;
-            font-size: 13px;
+            padding: 22px 15px;
+            margin-top: 35px;
             color: #555;
-            border-top: 1px solid #ddd;
-            margin-top: 40px;
+            font-size: 14px;
+            border-top: 1px solid #dde3e6;
+            background-color: #ffffff;
         }
     </style>
 </head>
 <body>
-
-    <div class="header-card">
-        <img src="muhin.jpg" alt="MUHIN HASAN" class="profile-pic">
-        <h1>MUHIN HASAN</h1>
-        <p><strong>ঠিকানা:</strong> ভাঙ্গুড়া থানা, পাবনা জেলা, বাংলাদেশ</p>
-        <p>সারাজীবনের অর্জিত জ্ঞান ও বিষয়ভিত্তিক পিডিএফ নোটস — সবার জন্য উন্মুক্ত</p>
+    <div class="watermark-layer" aria-hidden="true">
+        <div class="watermark-text">MUHIN</div>
+        <div class="watermark-text">MUHIN</div>
+        <div class="watermark-text">MUHIN</div>
+        <div class="watermark-text">MUHIN</div>
+        <div class="watermark-text">MUHIN</div>
+        <div class="watermark-text">MUHIN</div>
     </div>
 
-    <div class="container">
-        
-        <!-- বিষয় ১ -->
-        <div class="section-title">বিষয় ১: পদার্থবিজ্ঞান (Physics)</div>
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 15%;">অধ্যায়</th>
-                    <th style="width: 50%;">অধ্যায়ের নাম / বিষয়বস্তু</th>
-                    <th style="width: 35%;">পিডিএফ (PDF)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>অধ্যায় ১</td>
-                    <td>ভৌত জগৎ ও পরিমাপ (নমুনা নোট)</td>
-                    <td>
-                        <a href="note-1.pdf" target="_blank" class="btn btn-view">পড়ুন</a>
-                        <a href="note-1.pdf" download class="btn btn-download">ডাউনলোড</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="page-wrapper">
+        <header class="header-card">
+            <img src="muhin.jpg" alt="MUHIN HASAN" class="profile-pic">
+            <h1>MUHIN HASAN</h1>
+            <p>ঠিকানা: ভাঙ্গুড়া থানা, পাবনা জেলা, বাংলাদেশ</p>
+            <p>সারাজীবনের অর্জিত জ্ঞান ও বিষয়ভিত্তিক পিডিএফ নোটস — সবার জন্য উন্মুক্ত</p>
+        </header>
 
-        <!-- বিষয়: জীববিজ্ঞান (Biology) -->
-        <div class="section-title">বিষয়: জীববিজ্ঞান (Biology)</div>
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 15%;">অধ্যায়</th>
-                    <th style="width: 50%;">অধ্যায়ের নাম / বিষয়বস্তু</th>
-                    <th style="width: 35%;">পিডিএফ (PDF)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>অধ্যায় ১</td>
-                    <td>কোষ ও এর গঠন (১ম পত্র)</td>
-                    <td>
-                        <a href="biology-ch1.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
-                        <a href="biology-ch1.pdf" class="btn btn-dl" download>ডাউনলোড</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>অধ্যায় ২</td>
-                    <td>কোষ বিভাজন (১ম পত্র)</td>
-                    <td>
-                        <a href="biology-ch2.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
-                        <a href="biology-ch2.pdf" class="btn btn-dl" download>ডাউনলোড</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <main class="container">
+            <!-- ১. পদার্থবিজ্ঞান (Physics) -->
+            <div class="section-title">১. পদার্থবিজ্ঞান (Physics)</div>
 
-        <!-- বিষয় ২ -->
-        <div class="section-
+            <h3 class="paper-title">১ম পত্র (1st Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>ভৌত জগৎ ও পরিমাপ</td>
+                        <td>
+                            <a href="note-1.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
+                            <a href="note-1.pdf" class="btn btn-dl" download>ডাউনলোড</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>ভেক্টর</td>
+                        <td><span class="status-badge">শীঘ্রই যুক্ত হচ্ছে</span></td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ৩</td>
+                        <td>গতিবিদ্যা</td>
+                        <td><span class="status-badge">শীঘ্রই যুক্ত হচ্ছে</span></td>
+                    </tr>
+                </tbody>
+            </table>
 
-        <!-- বিষয়: রসায়ন (Chemistry) -->
-        <div class="section-title">বিষয়: রসায়ন (Chemistry)</div>
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 15%;">অধ্যায়</th>
-                    <th style="width: 50%;">অধ্যায়ের নাম / বিষয়বস্তু</th>
-                    <th style="width: 35%;">পিডিএফ (PDF)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>অধ্যায় ১</td>
-                    <td>ল্যাবরেটরির নিরাপদ ব্যবহার (১ম পত্র)</td>
-                    <td>
-                        <a href="chemistry-ch1.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
-                        <a href="chemistry-ch1.pdf" class="btn btn-dl" download>ডাউনলোড</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>অধ্যায় ২</td>
-                    <td>গুণগত রসায়ন (১ম পত্র)</td>
-                    <td>
-                        <a href="chemistry-ch2.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
-                        <a href="chemistry-ch2.pdf" class="btn btn-dl" download>ডাউনলোড</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+            <h3 class="paper-title">২য় পত্র (2nd Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>তাপগতিবিদ্যা</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>স্থির তড়িৎ</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                </tbody>
+            </table>
 
+            <!-- ২. জীববিজ্ঞান (Biology) -->
+            <div class="section-title">২. জীববিজ্ঞান (Biology)</div>
+
+            <h3 class="paper-title">১ম পত্র (1st Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>কোষ ও এর গঠন</td>
+                        <td>
+                            <a href="biology-ch1.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
+                            <a href="biology-ch1.pdf" class="btn btn-dl" download>ডাউনলোড</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>কোষ বিভাজন</td>
+                        <td>
+                            <a href="biology-ch2.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
+                            <a href="biology-ch2.pdf" class="btn btn-dl" download>ডাউনলোড</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ৩</td>
+                        <td>কোষ রসায়ন</td>
+                        <td><span class="status-badge">শীঘ্রই যুক্ত হচ্ছে</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="paper-title">২য় পত্র (2nd Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>প্রাণীর পরিচিতি</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- ৩. রসায়ন (Chemistry) -->
+            <div class="section-title">৩. রসায়ন (Chemistry)</div>
+
+            <h3 class="paper-title">১ম পত্র (1st Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>ল্যাবরেটরির নিরাপদ ব্যবহার</td>
+                        <td>
+                            <a href="chemistry-ch1.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
+                            <a href="chemistry-ch1.pdf" class="btn btn-dl" download>ডাউনলোড</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>গুণগত রসায়ন</td>
+                        <td>
+                            <a href="chemistry-ch2.pdf" class="btn btn-read" target="_blank">পড়ুন</a>
+                            <a href="chemistry-ch2.pdf" class="btn btn-dl" download>ডাউনলোড</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ৩</td>
+                        <td>মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন</td>
+                        <td><span class="status-badge">শীঘ্রই যুক্ত হচ্ছে</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="paper-title">২য় পত্র (2nd Paper)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">অধ্যায়</th>
+                        <th style="width: 47%;">অধ্যায়ের নাম</th>
+                        <th style="width: 35%;">পিডিএফ (PDF)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>অধ্যায় ১</td>
+                        <td>পরিবেশ রসায়ন</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                    <tr>
+                        <td>অধ্যায় ২</td>
+                        <td>জৈব রসায়ন</td>
+                        <td><span class="status-badge">২য় বর্ষে যুক্ত হবে</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <footer>
+            &copy; সর্বস্বত্ব সংরক্ষিত — <strong>MUHIN HASAN</strong> | ভাঙ্গুড়া, পাবনা।
+        </footer>
     </div>
-
-    <footer>
-        &copy; সর্বস্বত্ব সংরক্ষিত — <strong>MUHIN HASAN</strong> | ভাঙ্গুড়া, পাবনা।
-    </footer>
-
 </body>
 </html>
